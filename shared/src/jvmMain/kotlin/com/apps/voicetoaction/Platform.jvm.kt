@@ -1,4 +1,4 @@
-﻿package com.apps.voice_to_action
+package com.apps.voicetoaction
 
 class JVMPlatform : Platform {
     override val name: String = "JVM ${System.getProperty("java.version")}"

@@ -20,7 +20,7 @@ dependencies {
 }
 
 android {
-    namespace = "com.apps.voice_to_action"
+    namespace = "com.apps.voicetoaction"
     compileSdk {
         version =
             release(
@@ -36,7 +36,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.apps.voice_to_action"
+        applicationId = "com.apps.voicetoaction"
         minSdk =
             libs.versions.android.minSdk
                 .get()

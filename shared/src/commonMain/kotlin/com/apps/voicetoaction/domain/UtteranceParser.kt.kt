@@ -1,4 +1,4 @@
-package com.apps.voice_to_action.domain
+package com.apps.voicetoaction.domain
 
 enum class ParseSource { RULE_BASED, CLOUD_LLM }
 

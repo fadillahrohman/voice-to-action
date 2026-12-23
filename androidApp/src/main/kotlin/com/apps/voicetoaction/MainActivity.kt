@@ -1,4 +1,4 @@
-package com.apps.voice_to_action
+package com.apps.voicetoaction
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

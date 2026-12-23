@@ -1,4 +1,4 @@
-package com.apps.voice_to_action
+package com.apps.voicetoaction
 
 fun sayHello(to: String): String =
     "Hello, $to!"

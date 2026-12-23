@@ -1,4 +1,4 @@
-package com.apps.voice_to_action
+package com.apps.voicetoaction
 
 interface Platform {
     val name: String

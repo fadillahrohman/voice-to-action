@@ -10,7 +10,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.apps.voice_to_action.shared"
+        namespace = "com.apps.voicetoaction.shared"
         compileSdk {
             version =
                 release(

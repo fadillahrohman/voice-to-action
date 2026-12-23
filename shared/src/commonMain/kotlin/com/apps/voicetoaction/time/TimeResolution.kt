@@ -1,4 +1,4 @@
-﻿package com.apps.voice_to_action.time
+package com.apps.voicetoaction.time
 
 import kotlinx.datetime.LocalTime
 

@@ -1,10 +1,9 @@
-package com.apps.voice_to_action
+package com.apps.voicetoaction
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class SharedLogicAndroidHostTest {
-
+class SharedCommonTest {
     @Test
     fun example() {
         assertEquals(3, 1 + 2)

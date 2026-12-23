@@ -1,4 +1,4 @@
-package com.apps.voice_to_action
+package com.apps.voicetoaction
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image

@@ -3,6 +3,6 @@
 import kotlinx.datetime.LocalDateTime
 
 data class ParseContext(
-    val now: LocalDateTime,   // waktu sekarang, di-inject supaya mudah dites
-    val timeZoneId: String    // mis. "Asia/Jakarta"
+    val now: LocalDateTime,
+    val timeZoneId: String
 )

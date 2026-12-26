@@ -63,7 +63,13 @@ class RuleBasedParser : UtteranceParser {
     }
 
     private fun extractTitle(text: String): String {
-        var title = text
+        // A period word before "jam" is the time ("subuh jam 4") unless the time has its
+        // own period after it ("makan malam jam 7.30 malam"), then it belongs to the title.
+        var title = timePhrase.replace(text) { match ->
+            val leading = match.groups[1]?.value
+            val trailing = match.groups[2]?.value
+            if (leading != null && trailing != null) " $leading " else " "
+        }
         for (pattern in removablePatterns) title = pattern.replace(title, " ")
         title = whitespace.replace(title, " ").trim()
 
@@ -114,16 +120,24 @@ class RuleBasedParser : UtteranceParser {
             ignoreCase,
         )
 
-        // Order matters: time and date phrases first, then trigger words and fillers
+        // Group 1 = period word before "jam", group 2 = period word after the time
+        val timePhrase = Regex(
+            """\b(?:($PERIODS)\s+)?jam\s+\d{1,2}(?:[.:]\d{2})?(?:\s+($PERIODS))?\b""",
+            ignoreCase,
+        )
+
+        // Order matters: date phrases first, then trigger words and fillers
         val removablePatterns = listOf(
-            Regex("""\b(?:$PERIODS)?\s*jam\s+\d{1,2}(?:[.:]\d{2})?(?:\s+(?:$PERIODS))?\b""", ignoreCase),
             Regex("""\b(?:tanggal|tgl)\s+\d{1,2}(?:\s+(?:$MONTHS))?\b""", ignoreCase),
             Regex("""\b\d{1,2}\s+(?:$MONTHS)\b""", ignoreCase),
             Regex("""\bminggu\s+depan\b""", ignoreCase),
             Regex("""\b(?:hari\s+)?(?:$WEEKDAYS)(?:\s+(?:minggu\s+)?depan)?\b""", ignoreCase),
             Regex("""\b(?:hari ini|besok|lusa)\b""", ignoreCase),
             triggerPattern,
-            Regex("""\b(?:tolong|dong|deh|ya|yah|aja|saja|please|nanti|ntar|nih)\b""", ignoreCase),
+            Regex(
+                """\b(?:jangan\s+lupa|tolong|dong|deh|ya+h?|aja|saja|please|nanti|ntar|nih)\b""",
+                ignoreCase,
+            ),
         )
 
         val whitespace = Regex("""\s+""")

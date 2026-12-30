@@ -6,9 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-// Regression floor: raise it once you know the real number
-private const val ACTION_ACCURACY_FLOOR = 0.70
-
+/** Regression suite: every case must pass and no wrong reminder may ever be produced. */
 class RuleBasedEvalTest {
 
     @Test fun evalSetIsWellFormed() {
@@ -16,11 +14,12 @@ class RuleBasedEvalTest {
         assertEquals(EvalSet.cases.size, EvalSet.cases.map { it.text }.toSet().size)
     }
 
-    @Test fun ruleBasedAccuracyReport() = runTest {
+    @Test fun ruleBasedPassesEveryRegressionCase() = runTest {
         val outcomes = Evaluator.run(RuleBasedParser(), EvalSet.cases, EvalSet.context)
         println(Evaluator.report("Rule-based", outcomes))
 
-        val accuracy = outcomes.count { it.actionCorrect }.toDouble() / outcomes.size
-        assertTrue(accuracy >= ACTION_ACCURACY_FLOOR, "Action accuracy dropped to $accuracy")
+        assertEquals(0, outcomes.count { it.dangerous }, "A wrong reminder was produced")
+        assertEquals(outcomes.size, outcomes.count { it.actionCorrect }, "Some cases regressed")
+        assertTrue(outcomes.none { it.titleCorrect == false }, "Some titles regressed")
     }
 }

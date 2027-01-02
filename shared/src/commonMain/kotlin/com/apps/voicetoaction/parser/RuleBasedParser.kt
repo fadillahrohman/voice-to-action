@@ -1,4 +1,4 @@
-﻿package com.apps.voicetoaction.parser
+package com.apps.voicetoaction.parser
 
 import com.apps.voicetoaction.domain.ParseContext
 import com.apps.voicetoaction.domain.ParseResult
@@ -112,7 +112,7 @@ class RuleBasedParser : UtteranceParser {
         const val MONTHS =
             "januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|" +
                 "jan|feb|mar|apr|jun|jul|agu|sep|okt|nov|des"
-        const val PERIODS = "subuh|pagi|siang|sore|malam"
+        const val PERIODS = "subuh|pagi|siang|sore|malam|malem|mlm|am|pm"
         const val WEEKDAYS = "senin|selasa|rabu|kamis|jum'?at|sabtu|minggu|ahad"
 
         val triggerPattern = Regex(
@@ -122,7 +122,7 @@ class RuleBasedParser : UtteranceParser {
 
         // Group 1 = period word before "jam", group 2 = period word after the time
         val timePhrase = Regex(
-            """\b(?:($PERIODS)\s+)?jam\s+\d{1,2}(?:[.:]\d{2})?(?:\s+($PERIODS))?\b""",
+            """\b(?:($PERIODS)\s+)?jam\s+\d{1,2}(?:[.:]\d{2})?(?:\s*($PERIODS))?\b""",
             ignoreCase,
         )
 
